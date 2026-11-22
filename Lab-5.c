@@ -57,7 +57,7 @@ int main()
     printf(" %s \n", result);
 
     printf("\n Завдання №3 \n");
-    char line[30];
+    char line[30], first;
     int len_sym = 0, len_num = 0, len_let = 0, max_len = 0, count = 0, winner = 0;
     i = 0;
     printf("Введи рядок символів: \n");
@@ -110,9 +110,38 @@ int main()
             len_num = 0;
         }
         i++;
-        printf(" %d", max_len);
+        
     }
-    
+    printf(" %d", max_len);
+
+    i = 0;
+    count = 0;
+    len_sym = 0;
+    printf("\n Завдання б \n");
+    while (line[i] != '\0')
+    {
+    if ((line[i] >= 'a' && line[i] <= 'z') || (line[i] >= 'A' && line[i] <= 'Z'))
+    {
+        len_sym++;
+        if (len_sym == 1)
+        {
+            first = line[i]; // Ложу первую букву в память
+        }
+
+        if (!((line[i+1] >= 'a' && line[i+1] <= 'z') || (line[i+1] >= 'A' && line[i+1] <= 'Z')))
+        {
+            if (line[i] == first) 
+            {
+                count++;
+            }
+            len_sym = 0; 
+        }
+       
+    }
+     i++;
+     
+    }
+    printf(" %d ", count );
 
 
 

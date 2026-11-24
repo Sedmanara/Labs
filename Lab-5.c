@@ -143,6 +143,39 @@ int main()
     }
     printf(" %d ", count );
 
+    printf("\n Завдання №4 \n");
+    char str[60];
+    int counts[60] = {0};
+    i = 0;
+    printf("Введи рядки символів");
+
+    while (1)
+    {
+        scanf(" %59s", str);
+        if (str[0] == '0' && str[1] == '\0' )
+        {
+            break;
+        }
+        i = 0;
+        while (str[i] != '\0') { i++; }
+        counts[i]++;
+    }
+    for (i = 1; i < 60; i++)
+    {
+        if ( counts[i] > 0)
+        {
+            printf("%d = ", i);
+            for (int j = 0; j < counts[i]; j++)
+            {
+                printf(" *");
+
+            }
+            printf("\n");
+        }
+        
+    }
+
+
 
 
 

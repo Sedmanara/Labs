@@ -22,7 +22,7 @@ void task1(void)
     }
     printf("Значення інтегралу: %lf\n", sum);
 }
-    int comparison(int num[], int numbers, int left, int right)
+    int comparison(float num[], int numbers, float left, float right)
 {
     int count = 0;
     int i;
@@ -31,40 +31,119 @@ void task1(void)
         if (num[i] >= left && num[i] <= right)
         {
             count++;
+            printf("%f ", num[i] );
         }
         
     }
-    
-    
+    printf("\n");
     return count;
+
 }
 void task2(void)
 {
     printf("Завдання №2 \n");
-    int num[100];
-    int A, B, i, numbers;
+    int i, numbers; 
+    float min, max, A, B, num[100];
 
     printf("Введіть кількість чисел: \n");
     scanf("%d", &numbers);
 
        if (numbers < 1 || numbers > 100)
     {
-        printf("Кількість має бути від 1 до 100.\n");
+        printf("Кількість має бути від 1 до 100 \n");
         return;
     }
 
     for ( i = 0; i <numbers ; i++)
     {
         printf("Введи число: ");
-        scanf("%d", &num[i]);
+        scanf("%f", &num[i]);
     }
 
-    
-}
+    printf("Введіть A та B, де A < B: ");
+    scanf("%f %f", &A, &B);
 
+    if (A >= B)
+    {
+    printf("Помилка: A повинно бути менше B \n");
+    return;
+    }
+    int leftcount = comparison(num, numbers, min, A);
+    int result = comparison(num, numbers, A, B);
+    int rightcount = comparison(num, numbers, B, max);
+    min = num[0];
+    max = num[0];
+for (i = 1; i < numbers; i++)
+{
+    if (num[i] < min)
+    {
+        min = num[i];
+    }
+
+    if (num[i] > max)
+    {
+        max = num[i];
+    }
+}
+    printf("%f \n", min);
+    printf("%f \n", max);
+
+
+    printf("Кількість чисел між A та B: %d\n", result);
+    printf("Від мінімального числа до A: %d\n", leftcount);
+    printf("Від B до максимального числа: %d\n", rightcount);
+
+}
+    void sorting( int matrix[][100], int M, int N)
+    {
+        int temp, j, i;
+        int swapped;
+        do
+        {
+        swapped = 0;
+        i = 0;
+
+        while ( i < M - 1 )
+        {
+            if (matrix[i][0] > matrix[i+1][0])
+            {
+                for ( j = 0; j < N; j++)
+                {
+                    temp = matrix[i][j];
+                    matrix[i][j] = matrix[i+1][j];
+                    matrix[i+1][j] = temp;
+                }
+                swapped = 1;
+            }
+            i++;
+        }
+        } while (swapped !=0);
+    }
 void task3(void)
 {
-    // Здесь будет задание 3
+    int matrix[100][100];
+    int i, j, M, N;
+    printf("Введіть розмір матриці M x N: \n");
+    scanf("%d %d", &M, &N);
+
+    for ( i = 0; i < M ; i++)
+    {
+        for ( j = 0; j < N; j++)
+        {
+            scanf("%d", &matrix[i][j]);
+        }
+        
+    }
+    sorting(matrix, M, N);
+
+    for ( i = 0; i < M; i++)
+    {
+        for ( j = 0; j < N; j++)
+        {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("\n");
+    }
 }
 
 void task4(void)
@@ -107,7 +186,7 @@ int main(void)
             break;
 
         default:
-            printf("Такого завдання немає.\n");
+            printf("Такого завдання немає \n");
     }
 
     return 0;

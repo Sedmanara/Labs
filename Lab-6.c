@@ -119,24 +119,21 @@ for (i = 1; i < numbers; i++)
         }
         } while (swapped !=0);
     }
-void task3(void)
-{
-    int matrix[100][100];
-    int i, j, M, N;
-    printf("Введіть розмір матриці M x N: \n");
-    scanf("%d %d", &M, &N);
-
-    for ( i = 0; i < M ; i++)
+    void inputmatrix( int matrix[100][100], int M, int N)
     {
-        for ( j = 0; j < N; j++)
-        {
-            scanf("%d", &matrix[i][j]);
-        }
-        
+        int i, j;
+    for (i = 0; i < M; i++)
+{
+    for (j = 0; j < N; j++)
+    {
+        scanf("%d", &matrix[i][j]);
     }
-    sorting(matrix, M, N);
-
-    for ( i = 0; i < M; i++)
+}
+    }
+      void Outputmatrix( int matrix[100][100], int M, int N)
+    {
+        int i, j;
+  for ( i = 0; i < M; i++)
     {
         for ( j = 0; j < N; j++)
         {
@@ -144,11 +141,63 @@ void task3(void)
         }
         printf("\n");
     }
+    }
+void task3(void)
+{
+    printf("Завдання №3 \n");
+    int matrix[100][100];
+    int M, N;
+    printf("Введіть розмір матриці M x N: \n");
+    scanf("%d %d", &M, &N);
+    if (M > 100 || N > 100 || M < 1 || N < 1)
+    {
+        printf("Введіть значення від 0 до 100");
+        return;
+    }
+    
+inputmatrix(matrix, M, N);
+sorting(matrix, M, N);
+Outputmatrix(matrix, M, N);
 }
+
+    void deleteword( char text[])
+    {
+     int i, j;
+     char result[100];
+     i = 0;
+     j = 0;
+
+     for (; text[i] != '\0'; i++)
+     {
+         if ( i % 2 != 0 && text[i] != ' ' && text[i-1] == ' ')
+        {
+            for (; text[i+1] != ' ' && text[i+1] != '\0'; i++)
+            {
+            
+            }
+            continue;
+        }
+        result[j] = text[i];
+        j++;
+        
+     }
+     result[j] = '\0';
+     for (int k = 0; k <= j; k++)
+    {
+        text[k] = result[k];
+    }
+        
+    }
 
 void task4(void)
 {
-    // Здесь будет задание 4
+    printf("Завдання №4 \n");
+    char text[100];
+    printf("Введіть речення: \n");
+    scanf(" %99[^\n]", text);
+    deleteword(text);
+    printf("%s", text);
+   
 }
 
 void task5(void)

@@ -200,9 +200,26 @@ void task4(void)
    
 }
 
+    void Octnum(int number)
+    {
+        if ( number == 0)
+        {
+            return;
+        }
+        Octnum( number/8);
+        printf("%d", number % 8);
+    }
+
 void task5(void)
 {
-    // Здесь будет задание 5
+    printf("Завдання №5 \n");
+    int number;
+    printf("Введіть число: \n");
+    scanf("%d", &number);
+    printf("Вісімкове число: ");
+    Octnum(number);
+    printf("\n");
+
 }
 
 int main(void)
